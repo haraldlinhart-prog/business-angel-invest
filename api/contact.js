@@ -95,7 +95,7 @@ module.exports=async function handler(req,res){
   const vorhaben  =sanitize(body.vorhaben  ||'');
 
   // Gibberish-Bot-Erkennung (kurze Zufallsstrings) — silent success wie Honeypot
-  if (isGibberish(vorhaben) || isGibberish(vorname) || BLOCKED_EMAILS.has(normalizeEmail(email))) return res.status(200).json({ok:true});
+  if (isGibberish(vorhaben) || isGibberish(vorname) || BLOCKED_EMAILS.has(normalizeEmail(email)) || isAdSpam(vorname, [vorhaben, vorname, email].join(' '))) return res.status(200).json({ok:true});
   const name = `${vorname} ${nachname}`.trim();
 
   if(!email)return res.status(400).json({error:'E-Mail-Adresse ist erforderlich.'});
@@ -168,3 +168,14 @@ module.exports=async function handler(req,res){
     return res.status(500).json({error:'Verbindungsfehler. Bitte schreiben Sie an angel@pan21.com oder rufen Sie 030-56844500 an.'});
   }
 };
+
+// Werbe-Spam über Kontaktformulare (z. B. "Tan-Through-Bikinis", Dez. 2026):
+// Name ohne einen einzigen Buchstaben (z. B. "999999999") oder ein Link im Text.
+// Funktionsdeklaration am Dateiende ist gehoistet und überall nutzbar.
+function isAdSpam(name, text) {
+  const n = String(name || '').trim();
+  if (n && !/\p{L}/u.test(n)) return true;
+  const t = String(text || '').toLowerCase();
+  if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(store|shop|online|site|xyz|top|click|link)\b/.test(t)) return true;
+  return ['tanthroughswim.store', 'keemail.me'].some(d => t.includes(d));
+}
