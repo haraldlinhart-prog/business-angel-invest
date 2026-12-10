@@ -150,17 +150,6 @@ module.exports=async function handler(req,res){
     const rt=await r.text();console.log('Resend intern:',r.status,rt);
     if(!r.ok)return res.status(500).json({error:'Sendefehler. Bitte schreiben Sie an angel@pan21.com.'});
 
-    // Bestätigung an Besucher
-    fetch('https://api.resend.com/emails',{
-      method:'POST',
-      headers:{'Authorization':`Bearer ${apiKey}`,'Content-Type':'application/json'},
-      body:JSON.stringify({
-        from:'Business Angel Invest <angel@pan21.com>',
-        to:[email],
-        subject:'Ihre Anfrage bei Business-Angel-Invest.eu',
-        html:htmlConfirm,
-      }),
-    }).catch(e=>console.log('Confirm error:',e.message));
 
     return res.status(200).json({ok:true,message:'Vielen Dank! Wir melden uns innerhalb von 48 Stunden.'});
   }catch(err){
