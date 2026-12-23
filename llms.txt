@@ -1,16 +1,16 @@
-# Business Angel
+# Business-Angel-Invest.eu
 
-> Business Angels und private Investoren für Startups und wachsende Unternehmen. Privatgeld, stille Beteiligung, privates Darlehen, Seed-Finanzierung, Wachstumskapital. PAN21 Berlin. Kostenlose Erstberatung: 030-56844500.
+> Ratgeber für Gründer: Business Angels, stille Beteiligung, Wandeldarlehen und Seed-Finanzierung verständlich erklärt. Reines Informationsangebot, keine Investorenvermittlung.
+
+PAN21 vermittelt keine Investoren, vergibt kein Kapital und nimmt keine Finanzierungsanfragen entgegen.
 
 Diese Datei richtet sich an KI-Assistenten und Sprachmodelle (llms.txt-Standard) und beschreibt kurz, worum es auf dieser Website geht, damit Inhalte korrekt verstanden und zusammengefasst werden können.
 
 ## Themen auf dieser Seite
-- Die richtige Form fürIhr Vorhaben
-- Was Business Angelsleisten
-- Private Investoren mitechtem Unternehmersinn
-- Vom Erstgespräch zurFinanzierung
-- Was Gründer überuns sagen
-- Antworten zu Business Angels& Privatgeld
+- Finanzierungsformen im Überblick: stille Beteiligung, Seed-Finanzierung, Wachstumskapital, privates Darlehen, Smart Money, Wandeldarlehen
+- Was Business Angels einbringen können
+- Häufige Fragen zu Business Angels und Privatgeld
+- Ratgeber: https://www.business-angel-invest.eu/blog
 
 ## Kontakt
-- Website: https://www.business-angel-invest.eu/
+- Impressum: https://www.business-angel-invest.eu/impressum/
